@@ -1,0 +1,46 @@
+// import 'package:freezed_annotation/freezed_annotation.dart';
+// import 'package:Categoryping_app/data/model/category_model.dart';
+// part 'category_state.freezed.dart';
+
+// @freezed
+// class CategoryState with _$CategoryState {
+//   const factory CategoryState.Initial({
+//     @Default(false) bool loading,
+//     @Default([]) List<CategoryModel> categories,
+//     String? errorMessage,
+//   }) = _CategoryState;
+// }
+
+import 'package:shopping/data/model/category/category_data_model.dart';
+import 'package:shopping/data/model/products/product_data_model.dart';
+
+abstract class CategoryState {}
+
+class CategoryInitial extends CategoryState {}
+
+class CategoryLoading extends CategoryState {}
+
+class CategoryLoaded extends CategoryState {
+  final List<CategoryDataModel> categories;
+
+  CategoryLoaded(this.categories);
+}
+
+class CategoryError extends CategoryState {
+  final String error;
+
+  CategoryError(this.error);
+}
+
+class CategoryProductsLoading extends CategoryState {}
+
+class CategoryProductsSuccess extends CategoryState {
+  final List<ProductDataModel> products;
+
+  CategoryProductsSuccess(this.products);
+}
+
+class CategoryProductsError extends CategoryState {
+  final String error;
+  CategoryProductsError(this.error);
+}
